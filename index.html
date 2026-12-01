@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Fardin Al Fuad | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --subtle: #eef3f9; --accent-soft: #e6f0ff;
+      --padma-bg: #e8f5e9; --shapla-bg: #fff8e1; --text: #0f172a; --text-2: #334155;
+      --muted: #64748b; --primary: #163a5f; --accent: #0284c7; --success: #15803d;
+      --warning: #b45309; --border: #dce4ee; --radius: 14px; --shadow: 0 6px 20px rgba(15,23,42,.07);
+    }
+    body.dark {
+      --bg: #0b1220; --surface: #131d31; --subtle: #19263f; --accent-soft: #1b3154;
+      --padma-bg: #122b1e; --shapla-bg: #2d2310; --text: #f1f5f9; --text-2: #cbd5e1;
+      --muted: #94a3b8; --primary: #38bdf8; --accent: #38bdf8; --border: #243452;
+      --shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text);
+      line-height: 1.6; transition: background .25s ease, color .25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 54px 0; }
+    .alt-bg { background: var(--subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* Header */
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--success)); }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-links a { padding: 6px 10px; border-radius: 8px; font-size: .88rem; font-weight: 600; color: var(--text-2); }
+    .nav-links a:hover { background: var(--subtle); color: var(--primary); text-decoration: none; }
+    .btn-sm {
+      padding: 7px 12px; border-radius: 8px; font-size: .84rem; font-weight: 600;
+      background: var(--subtle); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-sm:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 56px; border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 20%, rgba(2,132,199,.12), transparent 45%), var(--bg);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .9fr; gap: 36px; align-items: center; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .b-hum { background: var(--accent-soft); color: var(--accent); }
+    .b-shapla { background: var(--shapla-bg); color: var(--warning); }
+    .b-padma { background: var(--padma-bg); color: var(--success); }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+    .hero h1 span { background: linear-gradient(120deg, var(--accent), var(--success)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-2); margin-bottom: 20px; max-width: 60ch; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+    .stat small { display: block; font-size: .72rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .stat strong { font-size: .92rem; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-main {
+      padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: .9rem; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-main:hover { opacity: .94; text-decoration: none; }
+    .btn-sec {
+      padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: .9rem;
+      background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Portrait Card */
+    .photo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .photo-box { aspect-ratio: 4/4.2; border-radius: 12px; overflow: hidden; background: var(--subtle); border: 1px solid var(--border); }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-meta { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .path-code { font-family: ui-monospace, monospace; font-size: .76rem; background: var(--subtle); padding: 6px 8px; border-radius: 6px; color: var(--muted); word-break: break-all; }
+    .upload-btn {
+      margin-top: 4px; width: 100%; justify-content: center; padding: 9px 12px; border-radius: 8px;
+      font-size: .84rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px dashed var(--accent);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Headings, Tables, Lists, Cards */
+    .sec-head { margin-bottom: 24px; }
+    .sec-tag { display: inline-block; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .sec-title { font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; margin-bottom: 6px; }
+    .sec-sub { color: var(--text-2); font-size: .95rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .search { padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .9rem; min-width: 240px; }
+    .table-box { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--subtle); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--subtle); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 9px; color: var(--text-2); font-size: .92rem; }
+    .bullet-list li::before { content: "▸ "; color: var(--accent); font-weight: 800; }
+    .num-list { padding-left: 18px; display: flex; flex-direction: column; gap: 9px; color: var(--text-2); font-size: .92rem; }
+    .addr-box { background: var(--subtle); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 0 8px 8px 0; font-size: .93rem; }
+
+    /* Footer & Toast */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 28px 0; font-size: .88rem; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff;
+      padding: 10px 16px; border-radius: 8px; font-size: .86rem; font-weight: 600;
+      opacity: 0; transform: translateY(10px); transition: .25s ease; pointer-events: none; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .photo-card { max-width: 380px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="dot"></span>Md Fardin Al Fuad</a>
+      <nav class="nav-links">
+        <a href="#biodata">Bio-Data</a>
+        <a href="#academics">Academics</a>
+        <a href="#lists">Lists &amp; Goals</a>
+        <a href="#address">Address</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-sm" id="themeBtn">🌙 Dark</button>
+        <button type="button" class="btn-sm" id="copyBtn">📋 Copy Bio</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="badges">
+          <span class="badge b-hum">📚 Humanities Faculty</span>
+          <span class="badge b-shapla">🌸 Form: Shapla</span>
+          <span class="badge b-padma">🌊 House: Padma</span>
+        </div>
+        <h1>Hi, I’m <span>Md Fardin Al Fuad</span></h1>
+        <p>
+          Class XI student of the <strong>Humanities</strong> faculty at
+          <strong>Rajshahi Cantonment Public School and College</strong>, member of
+          <strong>Shapla</strong> form and <strong>Padma</strong> house, living in
+          <strong>Binodpur, Mirzapur, Islam Tower-1, Rajshahi</strong>.
+        </p>
+        <div class="stats">
+          <div class="stat"><small>Class &amp; Faculty</small><strong>Class XI • Humanities</strong></div>
+          <div class="stat"><small>Institution</small><strong>Rajshahi Cantonment Public School and College</strong></div>
+          <div class="stat"><small>Form &amp; House</small><strong>Shapla Form • Padma House</strong></div>
+          <div class="stat"><small>Address</small><strong>Binodpur, Mirzapur, Islam Tower-1, Rajshahi</strong></div>
+        </div>
+        <div class="cta-row">
+          <a href="#biodata" class="btn-main">View Bio-Data Table</a>
+          <a href="#academics" class="btn-sec">Subjects &amp; Study</a>
+        </div>
+      </div>
+
+      <aside class="photo-card">
+        <div class="photo-box">
+          <img id="avatarImg" src="/storage/emulated/0/Pictures/1796117697840.jpg"
+               alt="Md Fardin Al Fuad Portrait" onerror="useFallbackPhoto(this)" />
+        </div>
+        <div class="photo-meta">
+          <strong>Md Fardin Al Fuad — Portrait</strong>
+          <div class="path-code" id="pathLabel">storage/emulated/0/Pictures/1796117697840.jpg</div>
+          <label class="upload-btn" for="photoPicker">📷 Pick 1796117697840.jpg from Device</label>
+          <input type="file" id="photoPicker" accept="image/*" style="display:none;" />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="biodata">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Bio-Data</span>
+        <h2 class="sec-title">Personal &amp; Academic Bio-Data</h2>
+        <p class="sec-sub">Filter any field below to quickly inspect your bio-data details.</p>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="filterInput" class="search" placeholder="Search bio-data (Padma, Shapla, Rajshahi...)" />
+        <span id="rowCount" style="font-size:.85rem; color:var(--muted);">Showing 10 of 10 rows</span>
+      </div>
+      <div class="table-box">
+        <table id="bioTable">
+          <thead>
+            <tr><th>#</th><th>Field</th><th>Information</th><th>Group</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><strong>Name</strong></td><td>Md Fardin Al Fuad</td><td>Identity</td></tr>
+            <tr><td>02</td><td><strong>Class</strong></td><td>Class XI</td><td>Academic</td></tr>
+            <tr><td>03</td><td><strong>Faculty</strong></td><td>Humanities (Arts)</td><td>Academic</td></tr>
+            <tr><td>04</td><td><strong>Institution</strong></td><td>Rajshahi Cantonment Public School and College</td><td>School/College</td></tr>
+            <tr><td>05</td><td><strong>Form</strong></td><td>Shapla</td><td>Campus</td></tr>
+            <tr><td>06</td><td><strong>House</strong></td><td>Padma</td><td>Campus</td></tr>
+            <tr><td>07</td><td><strong>Blood Group</strong></td><td>Not specified yet (Humanities/Arts noted; update with O+, A+, B+, or AB+)</td><td>Health Note</td></tr>
+            <tr><td>08</td><td><strong>Area</strong></td><td>Binodpur, Mirzapur</td><td>Address</td></tr>
+            <tr><td>09</td><td><strong>Residence</strong></td><td>Islam Tower-1</td><td>Address</td></tr>
+            <tr><td>10</td><td><strong>City &amp; Photo</strong></td><td>Rajshahi • <code>storage/emulated/0/Pictures/1796117697840.jpg</code></td><td>Details</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="academics">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Humanities Faculty</span>
+        <h2 class="sec-title">Class XI Subjects &amp; Focus Areas</h2>
+        <p class="sec-sub">Overview of subjects and skills associated with Humanities studies.</p>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr><th>Subject Group</th><th>Key Topics</th><th>Core Skill</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bangla &amp; English</strong></td><td>Literature, grammar, composition, comprehension</td><td>Reading &amp; expression</td></tr>
+            <tr><td><strong>ICT</strong></td><td>Digital concepts, logic, web basics, safe computing</td><td>Digital literacy</td></tr>
+            <tr><td><strong>History &amp; Civics</strong></td><td>Historical events, social systems, citizenship</td><td>Contextual analysis</td></tr>
+            <tr><td><strong>Economics / Logic / Sociology</strong></td><td>Choices, society, structured reasoning</td><td>Critical thinking</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lists">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Highlights &amp; Roadmap</span>
+        <h2 class="sec-title">Interests, Study Routine &amp; Goals</h2>
+        <p class="sec-sub">Organized bullet and numbered lists for daily study and future milestones.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Padma House &amp; Shapla Form</h3>
+          <ul class="bullet-list">
+            <li>Proudly associated with <strong>Padma House</strong>.</li>
+            <li>Part of <strong>Shapla Form</strong> in Class XI.</li>
+            <li>Studying Humanities at <strong>Rajshahi Cantonment Public School and College</strong>.</li>
+            <li>Balancing academics, discipline, and teamwork.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Daily Study Steps</h3>
+          <ol class="num-list">
+            <li>Review Class XI lecture notes after college.</li>
+            <li>Summarize key terms and concepts in your own words.</li>
+            <li>Practice writing clear short and essay answers.</li>
+            <li>Revise weekly topics before class tests.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Goals &amp; Milestones</h3>
+          <ul class="bullet-list">
+            <li><strong>Class XI:</strong> Build strong Humanities foundations.</li>
+            <li><strong>HSC Prep:</strong> Stay consistent with notes and practice.</li>
+            <li><strong>Growth:</strong> Sharpen writing, research, and communication.</li>
+            <li><strong>Future:</strong> Pursue meaningful higher education.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="address">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Location</span>
+        <h2 class="sec-title">Residential &amp; Campus Summary</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Home Address</h3>
+          <div class="addr-box">
+            <strong>Md Fardin Al Fuad</strong><br />
+            Islam Tower-1, Binodpur, Mirzapur<br />
+            Rajshahi, Bangladesh
+          </div>
+          <button type="button" class="btn-sm" id="copyAddrBtn" style="margin-top:12px;">📍 Copy Address</button>
+        </div>
+        <div class="card">
+          <h3>Institution Details</h3>
+          <ul class="bullet-list">
+            <li><strong>Institution:</strong> Rajshahi Cantonment Public School and College</li>
+            <li><strong>Class &amp; Faculty:</strong> Class XI, Humanities</li>
+            <li><strong>Form &amp; House:</strong> Shapla Form • Padma House</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <span><strong>Md Fardin Al Fuad</strong> — Class XI (Humanities) • Rajshahi Cantonment Public School and College</span>
+      <span>Binodpur, Mirzapur, Islam Tower-1, Rajshahi</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function useFallbackPhoto(img) {
+      if (img.dataset.done) return;
+      img.dataset.done = "1";
+      const svg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="630" viewBox="0 0 600 630">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#163a5f"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+        <rect width="600" height="630" fill="url(#g)"/>
+        <circle cx="300" cy="225" r="90" fill="rgba(255,255,255,.22)"/>
+        <path d="M140 505 C140 395, 460 395, 460 505 Z" fill="rgba(255,255,255,.22)"/>
+        <text x="300" y="355" text-anchor="middle" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="36" font-weight="700">Md Fardin Al Fuad</text>
+        <text x="300" y="555" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI,Arial,sans-serif" font-size="19">Class XI • Humanities • Padma House</text>
+        <text x="300" y="585" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI,Arial,sans-serif" font-size="14">Use button below to load 1796117697840.jpg from device</text>
+      </svg>`);
+      img.src = "data:image/svg+xml;charset=utf-8," + svg;
+    }
+
+    document.getElementById("photoPicker").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById("avatarImg");
+        img.dataset.done = "1";
+        img.src = reader.result;
+        document.getElementById("pathLabel").textContent = "Loaded file: " + file.name;
+        notify("Photo loaded!");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const themeBtn = doc
